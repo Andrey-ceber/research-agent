@@ -24,14 +24,19 @@
 
 - Отчёт: [`reports/2026-06-12-stremyanki-market-entry-research-report.md`](reports/2026-06-12-stremyanki-market-entry-research-report.md) — рынок алюминиевых стремянок РФ 2025–2026, гипотеза позиционирования (B2B: стальные промышленные лестницы-площадки для складов/судостроения по ГОСТ 23120-2016)
 - Решение: [`reports/2026-06-12-tender-decision-example.md`](reports/2026-06-12-tender-decision-example.md) — применение гипотезы к тендеру на промышленные стремянки/лестницы-площадки (пример)
+- Дашборд: [`reports/dashboard.html`](reports/dashboard.html) — самодостаточный HTML-дашборд с KPI рынка, трендами, гипотезой позиционирования и примером решения по тендеру
+
+## Скриншоты
+
+| Дашборд проекта | Репозиторий на GitHub | Research-отчёт |
+|---|---|---|
+| ![Дашборд](docs/screenshots/dashboard.png) | ![Репозиторий](docs/screenshots/github-repo.png) | ![Отчёт](docs/screenshots/research-report.png) |
 
 ## Структура проекта
 
-- `.claude/` — локальные настройки Claude Code
-- `data/` — данные, таблицы, CSV, JSON, Excel
-- `docs/` — шаблоны и Markdown-гайды (`tender-decision-template.md`)
-- `reports/` — research-отчёты и решения по тендерам
-- `scripts/` — скрипты
+- `.claude/` — локальные настройки Claude Code и project skill (`skills/research-agent/SKILL.md`)
+- `docs/` — шаблоны, Markdown-гайды (`tender-decision-template.md`) и скриншоты (`screenshots/`)
+- `reports/` — research-отчёты, решения по тендерам и `dashboard.html`
 - `tmp/` — временные файлы агента
 - `CLAUDE.md` — инструкции агенту
 - `.mcp.json` — настройки MCP-серверов

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Research Agent — дашборд проекта</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #ffffff;
+    --accent: #2563eb;
+    --accent-dark: #1e3a8a;
+    --text: #1e293b;
+    --muted: #64748b;
+    --good: #16a34a;
+    --warn: #d97706;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: var(--text);
+    padding: 24px;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  header {
+    color: #fff;
+    padding: 28px 8px 20px;
+  }
+  header h1 { margin: 0 0 6px; font-size: 28px; }
+  header p { margin: 0; color: #cbd5e1; font-size: 14px; }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #e2e8f0;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    margin-top: 10px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: var(--accent-dark);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .card.full { grid-column: 1 / -1; }
+  .kpi-value { font-size: 26px; font-weight: 700; color: var(--accent-dark); }
+  .kpi-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: #f1f5f9; color: var(--accent-dark); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  .tag {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .tag.trend { background: #dcfce7; color: var(--good); }
+  .tag.watch { background: #fef3c7; color: var(--warn); }
+  .pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .step {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    flex: 1;
+    min-width: 140px;
+  }
+  .step b { color: var(--accent-dark); }
+  .arrow { color: var(--muted); font-size: 18px; }
+  .decision {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .quote {
+    font-style: italic;
+    color: var(--muted);
+    border-left: 3px solid var(--accent);
+    padding-left: 12px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  footer {
+    color: #cbd5e1;
+    font-size: 12px;
+    text-align: center;
+    padding: 18px 8px 4px;
+  }
+  footer a { color: #93c5fd; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Research Agent — дашборд проекта</h1>
+    <p>Маркетинговое исследование (Quick → Pro → Deep + CRAAP) → решение по тендеру «участвовать / не участвовать»</p>
+    <span class="badge">Пример исследования: рынок стремянок/лестниц-площадок РФ, 2025–2026</span>
+  </header>
+
+  <!-- Pipeline -->
+  <div class="card full">
+    <h2>Как работает агент</h2>
+    <div class="pipeline">
+      <div class="step"><b>1. Quick</b><br>разведка трендов рынка</div>
+      <div class="arrow">→</div>
+      <div class="step"><b>2. Pro</b><br>фокусы Finance / Academic / Social / Web</div>
+      <div class="arrow">→</div>
+      <div class="step"><b>3. Deep</b><br>синтез + гипотеза позиционирования</div>
+      <div class="arrow">→</div>
+      <div class="step"><b>4. CRAAP</b><br>проверка источников</div>
+      <div class="arrow">→</div>
+      <div class="step"><b>5. Tender decision</b><br>участвовать / не участвовать</div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="grid">
+    <div class="card">
+      <div class="kpi-value">$2,31 → 2,43 млрд</div>
+      <div class="kpi-label">Глобальный рынок ladders, 2025 → 2026 (CAGR 5,25%)</div>
+    </div>
+    <div class="card">
+      <div class="kpi-value">34,02%</div>
+      <div class="kpi-label">Доля step ladders в глобальной выручке (Mordor Intelligence)</div>
+    </div>
+    <div class="card">
+      <div class="kpi-value">$57,65 млн</div>
+      <div class="kpi-label">Производство лестниц-стремянок в РФ, 2024 (re-port.ru)</div>
+    </div>
+    <div class="card">
+      <div class="kpi-value">+19% / 2700–3500 $/т</div>
+      <div class="kpi-label">Рост цены алюминия LME 2025 / прогноз 2026</div>
+    </div>
+  </div>
+
+  <!-- Trends -->
+  <div class="card full">
+    <h2>Ключевые тренды (раздел 4.1 отчёта)</h2>
+    <table>
+      <tr><th>Тренд</th><th>Возможность для бизнеса</th><th>Статус</th></tr>
+      <tr>
+        <td>Рост цены алюминия → «усыхание» профиля у бюджетных моделей</td>
+        <td>Ниша «усиленной» стремянки / стальной альтернативы с честной грузоподъёмностью</td>
+        <td><span class="tag trend">Тренд</span></td>
+      </tr>
+      <tr>
+        <td>Доминирование сегмента step ladders / бытовых моделей</td>
+        <td>Высокая конкуренция, низкая маржа — слабая точка входа для нового бренда</td>
+        <td><span class="tag watch">Зрелый сегмент</span></td>
+      </tr>
+      <tr>
+        <td>Рост онлайн-канала ↔ репутационные риски (несоответствие карточки реальности)</td>
+        <td>Доверие через детальные карточки/видео/честные характеристики</td>
+        <td><span class="tag trend">Тренд</span></td>
+      </tr>
+      <tr>
+        <td>Низкий регуляторный барьер для бытовых лестниц (декларирование, не сертификация)</td>
+        <td>Для B2B/тендерного сегмента (ГОСТ 23120-2016, испытания 1×/12 мес.) барьер выше, конкуренция ниже</td>
+        <td><span class="tag watch">Контекст</span></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Hypothesis -->
+  <div class="card full">
+    <h2>Гипотеза позиционирования (раздел 5.2 отчёта)</h2>
+    <div class="quote">
+      «Мы создаём стальные промышленные лестницы-площадки и передвижные стремянки для складов, цехов и судостроительных предприятий, которые соответствуют ГОСТ 23120-2016 и проходят входной контроль для тендеров по 44-ФЗ/223-ФЗ, потому что массовый рынок алюминиевых стремянок страдает от удешевления профиля при росте цены сырья и подрывает доверие через маркетплейсы, используя производственную базу, опыт сертификации и существующую B2B-клиентскую базу [Компания]».
+    </div>
+    <p style="font-size:13px; color: var(--muted); margin:6px 0 0;">
+      Вывод: оптимальная точка входа — не «алюминиевые стремянки» в исходной формулировке, а смежная категория
+      <b>«стальные промышленные лестницы-площадки и передвижные стремянки»</b> для B2B/тендерных заказчиков.
+    </p>
+  </div>
+
+  <!-- Tender decision -->
+  <div class="card full">
+    <h2>Пример: решение по тендеру</h2>
+    <table>
+      <tr><th>Параметр</th><th>Значение</th></tr>
+      <tr><td>Тендер</td><td>Промышленные стремянки/лестницы-площадки, B2B/госкорпоративная структура, 44-ФЗ/223-ФЗ</td></tr>
+      <tr><td>Соответствие гипотезе</td><td>Целевой B2B-сегмент совпадает; материал/тип изделия — требует уточнения по ТЗ</td></tr>
+      <tr><td>Аргументы за</td><td>Низкая конкуренция в B2B/тендерном сегменте; профиль компании соответствует требованиям; материал — сталь, не зависит от волатильности цены алюминия</td></tr>
+      <tr><td>Риски</td><td>Если лот — алюминиевые B2C-стремянки, гипотеза не покрывает требования; себестоимость против конкурентов не рассчитана; НМЦ и объём неизвестны</td></tr>
+      <tr><td>Решение</td><td><span class="decision">Уточнить</span></td></tr>
+    </table>
+  </div>
+
+  <!-- Links -->
+  <div class="card full">
+    <h2>Источники в проекте</h2>
+    <table>
+      <tr><th>Файл</th><th>Назначение</th></tr>
+      <tr><td><code>reports/2026-06-12-stremyanki-market-entry-research-report.md</code></td><td>Полный research-отчёт (Quick → Pro → Deep + CRAAP, 14 источников)</td></tr>
+      <tr><td><code>reports/2026-06-12-tender-decision-example.md</code></td><td>Пример применения отчёта к решению по тендеру</td></tr>
+      <tr><td><code>docs/tender-decision-template.md</code></td><td>Шаблон для новых решений по тендерам</td></tr>
+      <tr><td><code>.claude/skills/research-agent/SKILL.md</code></td><td>Project skill для Claude Code</td></tr>
+    </table>
+  </div>
+
+  <footer>
+    Research Agent · сгенерировано Claude Code · методология <code>marketing-research</code> (Quick → Pro → Deep + CRAAP)
+  </footer>
+
+</div>
+</body>
+</html>
